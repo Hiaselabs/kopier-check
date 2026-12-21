@@ -24,7 +24,7 @@ jobs:
         run: dotnet build src/KopierCheck.csproj -c Release -o out
 
       - name: Als Build-Artefakt hochladen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: KopierCheck
           path: out/KopierCheck.exe
