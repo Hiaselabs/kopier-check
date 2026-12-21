@@ -36,7 +36,7 @@ button,select{font:inherit}
   <div class="wrap">
     <h1>Dein Begleiter beim Kopieren und Einfügen</h1>
     <p>Der Notizzettel zeigt immer, was gerade in der Zwischenablage ist. Bei Strg+C und Strg+V leuchtet er kurz auf und warnt, wenn du alten Inhalt einfügst. Spiel ein Beispiel ab.</p>
-    <a class="dl" href="https://github.com/DerSchranner1/kopier-check/releases/download/aktuell/KopierCheck.exe">⬇ KopierCheck.exe herunterladen</a>
+    <a class="dl" href="https://github.com/Hiaselabs/kopier-check/releases/download/aktuell/KopierCheck.exe">⬇ KopierCheck.exe herunterladen</a>
   </div>
 </header>
 
@@ -418,7 +418,7 @@ const EX=[
  {n:'Strg zu früh los',s:'„Strg › C“ – nichts kopiert, danach Altes eingefügt',k:'miss',pre:OLDTXT,st:[ap(0,'chrome'),d(C,0),u(C,160),d(K,260),u(K,330),ap(1400,'WINWORD'),...paste(1600)]},
  {n:'Leerzeichen am Ende',s:'Nummer aus dem Browser – mit Leerzeichen und Umbruch',k:'ok',pre:OLDTXT,st:[ap(0,'chrome'),...copy(0),cl(170,T('Bestellnummer 4711 \n'))]},
  {n:'Screenshot kopiert',s:'Snipping Tool legt ein Bild ab – ohne Strg+C',k:'mouse',pre:OLDTXT,st:[ap(0,'SnippingTool'),cl(100,{type:'image'})]},
- {n:'Dateien kopiert',s:'Zwei Dateien im Explorer mit Strg+C',k:'ok',pre:OLDTXT,st:[ap(0,'explorer'),...copy(0),cl(165,{type:'files',files:['C:\\Users\\Matthias\\Desktop\\Lieferschein_4711.pdf','C:\\Users\\Matthias\\Desktop\\Rechnung_4711.pdf']})]},
+ {n:'Dateien kopiert',s:'Zwei Dateien im Explorer mit Strg+C',k:'ok',pre:OLDTXT,st:[ap(0,'explorer'),...copy(0),cl(165,{type:'files',files:['C:\\Users\\Max\\Desktop\\Lieferschein_4711.pdf','C:\\Users\\Max\\Desktop\\Rechnung_4711.pdf']})]},
  {n:'Passwort kopiert',s:'Aus dem Passwort-Manager – Inhalt bleibt verborgen',k:'ok',pre:OLDTXT,st:[ap(0,'KeePass'),...copy(0),cl(160,{type:'hidden'}),ap(1400,'chrome'),...paste(1600)]},
  {n:'Nichts drin',s:'Strg+V bei leerer Zwischenablage',k:'fail',pre:{type:'empty'},st:[ap(0,'notepad'),...paste(0)]}
 ];

@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   build:
@@ -27,13 +29,22 @@ jobs:
           name: KopierCheck
           path: out/KopierCheck.exe
 
+      - name: Prüfsumme
+        shell: bash
+        run: cd out && sha256sum KopierCheck.exe > KopierCheck.exe.sha256 && cat KopierCheck.exe.sha256
+
+      - name: Herkunftsnachweis
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: out/KopierCheck.exe
+
       - name: Release "aktuell" erneuern
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete aktuell --cleanup-tag --yes || true
-          gh release create aktuell out/KopierCheck.exe \
+          gh release create aktuell out/KopierCheck.exe out/KopierCheck.exe.sha256 \
             --title "Kopier-Check (aktuell)" \
-            --notes "Automatisch gebaut aus ${GITHUB_SHA::7}. Einfach KopierCheck.exe herunterladen und starten." \
+            --notes "Automatisch gebaut aus ${GITHUB_SHA::7}. Einfach KopierCheck.exe herunterladen und starten. Prüfsumme in KopierCheck.exe.sha256, Herkunft prüfen: gh attestation verify KopierCheck.exe -R Hiaselabs/kopier-check" \
             --target "$GITHUB_SHA"
