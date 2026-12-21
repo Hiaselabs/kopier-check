@@ -34,7 +34,7 @@ jobs:
         run: cd out && sha256sum KopierCheck.exe > KopierCheck.exe.sha256 && cat KopierCheck.exe.sha256
 
       - name: Herkunftsnachweis
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: out/KopierCheck.exe
 
