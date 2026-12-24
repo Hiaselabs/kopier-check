@@ -59,3 +59,7 @@ dotnet build src/KopierCheck.csproj -c Release -o out
 ```
 
 Jeder Push auf `main` baut die EXE per GitHub Actions neu und aktualisiert das Release „aktuell“.
+
+## Lizenz
+
+Der Code steht unter der [MIT-Lizenz](LICENSE). Die Schriften in `demo/fonts/` stehen unter der SIL Open Font License.
