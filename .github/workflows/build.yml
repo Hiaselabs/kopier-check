@@ -14,9 +14,9 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: '8.0.x'
 
@@ -24,7 +24,7 @@ jobs:
         run: dotnet build src/KopierCheck.csproj -c Release -o out
 
       - name: Als Build-Artefakt hochladen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: KopierCheck
           path: out/KopierCheck.exe
@@ -34,7 +34,7 @@ jobs:
         run: cd out && sha256sum KopierCheck.exe > KopierCheck.exe.sha256 && cat KopierCheck.exe.sha256
 
       - name: Herkunftsnachweis
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
           subject-path: out/KopierCheck.exe
 

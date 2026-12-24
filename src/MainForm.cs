@@ -8,6 +8,7 @@ using System.IO;
 using System.Media;
 using System.Text;
 using System.Windows.Forms;
+using Microsoft.Win32;
 
 namespace KopierCheck
 {
@@ -213,7 +214,7 @@ namespace KopierCheck
             };
             tip.SetToolTip(strip, "Was die Tastatur wirklich geschickt hat.\n" +
                                   "„Strg + C“ = gleichzeitig · „Strg › C“ = nacheinander · rot umrandet = doppelt ausgelöst\n" +
-                                  "Nur im Arbeitsspeicher, nach 8 Sekunden weg.");
+                                  "Nur im Arbeitsspeicher, nach 8 Sekunden ausgeblendet, nach 10 Sekunden gelöscht.");
 
             clipHeader = MakeHeader("In der Zwischenablage");
             clipHeader.ContextMenuStrip = menu;
@@ -335,6 +336,7 @@ namespace KopierCheck
             UpdateColor(Clock.Ms);
             UpdateCounters();
             loading = false;
+            SystemEvents.SessionSwitch += OnSessionSwitch;
         }
 
         int S(float v)
@@ -401,6 +403,7 @@ namespace KopierCheck
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
+            SystemEvents.SessionSwitch -= OnSessionSwitch;
             tick.Stop();
             saveTimer.Stop();
             SaveNotes();
@@ -494,6 +497,19 @@ namespace KopierCheck
                 lastUpByVk.Clear();
             }
             strip.Invalidate();
+        }
+
+        /// <summary>PC gesperrt oder Benutzer gewechselt: Tasten-Spur sofort vergessen.</summary>
+        void OnSessionSwitch(object sender, SessionSwitchEventArgs e)
+        {
+            if (e.Reason == SessionSwitchReason.SessionUnlock || e.Reason == SessionSwitchReason.SessionLogon) return;
+            Post(() =>
+            {
+                presses.Clear();
+                openByVk.Clear();
+                lastUpByVk.Clear();
+                strip.Invalidate();
+            });
         }
 
         string BuildTrace(long from, long to)

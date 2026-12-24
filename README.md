@@ -30,7 +30,7 @@ Ein Begleiter fürs Kopieren und Einfügen, der als Notizzettel immer im Vorderg
   **alten Inhalt** einfügst (letztes Strg+C ging schief oder war noch nicht fertig) oder die
   Zwischenablage leer ist.
 - **Fehlgriffe** (lila) – Strg zu früh losgelassen, nur Strg gedrückt, Taste prellt.
-- **Tasten-Spur** – die letzten Tasten, nur im Arbeitsspeicher, nach 8 s weg.
+- **Tasten-Spur** – die letzten Tasten, nur im Arbeitsspeicher, nach 8 s ausgeblendet.
 - **Verlauf** und **Notizen**.
 
 Ausprobieren ohne Installation: Testseite mit Beispielen (Artefakt in Claude).
@@ -38,7 +38,8 @@ Ausprobieren ohne Installation: Testseite mit Beispielen (Artefakt in Claude).
 ## Datenschutz
 
 - **Kein Netzwerk.** Das Programm enthält keinen einzigen Netzwerkaufruf.
-- Die Tasten-Spur hält die letzten Tasten nur im Arbeitsspeicher (max. 10 s / 80 Tasten),
+- Die Tasten-Spur hält die letzten Tasten nur im Arbeitsspeicher (max. 10 s / 80 Tasten,
+  eine gehaltene Taste bis zu 60 s), vergisst sie beim Sperren von Windows sofort,
   wird nie auf die Platte geschrieben und lässt sich im ⚙-Menü abschalten.
 - Der Inhalt der Zwischenablage wird nur im Fenster angezeigt (abschaltbar), nie gespeichert.
   Was ein Passwort-Manager als „nicht überwachen“ markiert, wird nicht angezeigt.
