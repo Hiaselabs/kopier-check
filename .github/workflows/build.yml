@@ -33,18 +33,25 @@ jobs:
         shell: bash
         run: cd out && sha256sum KopierCheck.exe > KopierCheck.exe.sha256 && cat KopierCheck.exe.sha256
 
+      # Ab hier nur auf main: Ein Testlauf auf einem anderen Zweig darf nichts veröffentlichen
       - name: Herkunftsnachweis
+        if: github.ref == 'refs/heads/main'
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: out/KopierCheck.exe
 
       - name: Release "aktuell" erneuern
+        if: github.ref == 'refs/heads/main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete aktuell --cleanup-tag --yes || true
-          gh release create aktuell out/KopierCheck.exe out/KopierCheck.exe.sha256 \
-            --title "Kopier-Check (aktuell)" \
-            --notes "Automatisch gebaut aus ${GITHUB_SHA::7}. Einfach KopierCheck.exe herunterladen und starten. Prüfsumme in KopierCheck.exe.sha256, Herkunft prüfen: gh attestation verify KopierCheck.exe -R Hiaselabs/kopier-check" \
-            --target "$GITHUB_SHA"
+          TITLE="Kopier-Check (aktuell)"
+          NOTES="Automatisch gebaut aus ${GITHUB_SHA::7}. Einfach KopierCheck.exe herunterladen und starten. Prüfsumme in KopierCheck.exe.sha256, Herkunft prüfen: gh attestation verify KopierCheck.exe -R Hiaselabs/kopier-check"
+          # Dateien austauschen statt das Release zu löschen: Der Link bleibt immer gültig
+          if gh release view aktuell >/dev/null 2>&1; then
+            gh release upload aktuell out/KopierCheck.exe out/KopierCheck.exe.sha256 --clobber
+            gh release edit aktuell --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create aktuell out/KopierCheck.exe out/KopierCheck.exe.sha256 --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA"
+          fi
